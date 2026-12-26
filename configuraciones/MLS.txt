@@ -67,3 +67,21 @@ MLS(config-if)#no shut
 MLS(config)#ip routing
 MLS(config)#end
 MLS#write memory
+
+
+========================================================
+COnfiguracion OSPF 
+=====================================================
+
+MLS(config)#int gig0/1
+MLS(config-if)#no switchport
+MLS(config-if)#ip address 10.0.0.1 255.255.255.252
+MLS(config-if)#description conexion con r1
+MLS(config-if)#no shut
+
+LS(config)#router ospf 10
+MLS(config-router)#network 192.168.10.0 0.0.0.255 area 0 
+MLS(config-router)#network 192.168.20.0 0.0.0.255 area 0
+MLS(config-router)#network 192.168.30.0 0.0.0.255 area 0
+MLS(config-router)#network 10.0.0.0 0.0.0.3 area 0
+MLS(config-router)#end
