@@ -1,0 +1,35 @@
+Configuracion SW1
+
+Switch#config t
+Switch(config)#hostname SW1
+
+Configuracion VTP client
+SW1(config)#vtp version 2
+SW1(config)#vtp domain techsolution.local
+SW1(config)#vtp password ******
+SW1(config)#vtp mode client
+
+
+Configuracion conexion TRUNK con MLS
+
+SW1(config)#int fa0/24
+SW1(config-if)#switchport trunk encapsulation dot1Q 
+SW1(config-if)#switchport mode trunk
+SW1(config-if)#switchport trunk allowed vlan 10,20,30
+SW1(config-if)#no shut
+SW1(config-if)#end
+
+
+Configuracion puertos access
+
+SW1(config-if)#switchport mode access
+SW1(config-if)#switchport access vlan 30
+SW1(config-if)#no shut
+SW1(config-if)#int fa0/2
+SW1(config-if)#switchport mode access
+SW1(config-if)#switchport access vlan 30
+SW1(config-if)#int fa0/3
+SW1(config-if)#switchport mode access
+SW1(config-if)#switchport access vlan 30
+SW1(config-if)#no shut
+SW1(config-if)#end
