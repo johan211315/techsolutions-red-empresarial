@@ -1,0 +1,17 @@
+Configuracio r1
+
+Router(config)#hostname r1
+r1(config)#int gig0/0/0
+r1(config-if)#ip address 10.0.0.2 255.255.255.252
+r1(config-if)#no shut
+
+r1(config-if)#router ospf 10
+r1(config-router)#network 10.0.0.0 0.0.0.3 area 0
+r1(config-router)#end
+
+
+r1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+192.168.30.1      1   FULL/DR         00:00:35    10.0.0.1        GigabitEthernet0/0/0
