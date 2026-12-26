@@ -1,0 +1,39 @@
+Configuracion switch capa 3 (MLS)
+
+Switch>enable
+Switch#config t
+Switch(config)#hostname MLS
+
+
+Configuracion VTP
+
+MLS(config)#vtp version 2
+MLS(config)#vtp mode server
+MLS(config)#vtp domain techsolution.local
+MLS(config)#vtp password ******
+
+
+Creacion de las vlans
+
+MLS(config)#vlan 10
+MLS(config-vlan)#name Administracion
+MLS(config-vlan)#vlan 20
+MLS(config-vlan)#name Ventas
+MLS(config-vlan)#vlan 30
+MLS(config-vlan)#name Servicios
+end
+write memory
+
+
+Configuracion puertos modo access
+
+MLS(config)#int fa0/1
+MLS(config-if)#switchport mode access
+MLS(config-if)#switchport access vlan 10
+MLS(config-if)#no shut
+
+MLS(config-if)#int fa0/2 
+MLS(config-if)#switchport mode access
+MLS(config-if)#switchport access vlan 20
+MLS(config-if)#no shut
+
