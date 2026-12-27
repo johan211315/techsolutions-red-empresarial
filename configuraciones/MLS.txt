@@ -79,9 +79,24 @@ MLS(config-if)#ip address 10.0.0.1 255.255.255.252
 MLS(config-if)#description conexion con r1
 MLS(config-if)#no shut
 
-LS(config)#router ospf 10
+MLS(config)#router ospf 10
+MLS(config-router)#passive-interface default
+MLS(config-router)#no passive-interface gig0/1
 MLS(config-router)#network 192.168.10.0 0.0.0.255 area 0 
 MLS(config-router)#network 192.168.20.0 0.0.0.255 area 0
 MLS(config-router)#network 192.168.30.0 0.0.0.255 area 0
 MLS(config-router)#network 10.0.0.0 0.0.0.3 area 0
 MLS(config-router)#end
+
+
+
+========================================================
+COnfiguracion DHCP RELAY
+========================================================
+
+MLS(config)#int vlan 10
+MLS(config-if)#ip helper-address 192.168.30.20
+
+MLS(config)#int vlan 20
+MLS(config-if)#ip helper-address 192.168.30.20
+

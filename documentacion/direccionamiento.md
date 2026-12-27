@@ -15,3 +15,8 @@ Por defecto en los modelos Cisco, el enrutamiento Ipv4 viene desactivado por def
 
 # Por que sus redes conectadas no aparecen necesariamente como rutas OSPF en su propia tabla
 Cuando configuramos una direccion IP en una interfaz del MLS, el dispositivo lo incorpora automaticamente a la tabla de enrutamietno como una red directametne conectada (Connected), sin embargo el Router si que la aprende mediante OSPF
+
+
+
+# Por que no es necesario configurar DHCP relay en la vlan 30
+Debido a que los equipos que se encuentran en la vlan 30, la misma subred en la cual esta el servidor DHCP, el mensaje de broadcast llegara directamente el servidor, en el caso de encontrarse en una vlan diferente el switch multicapa deberia hacer la retransmision.
