@@ -1,4 +1,4 @@
-Configuracio r1
+COnfiguracion r1
 
 Router(config)#hostname r1
 r1(config)#int gig0/0/0
