@@ -1,12 +1,12 @@
-Configuracio r1
+COnfiguracion r1
 
 Router(config)#hostname r1
-r1(config)#int gig0/0/0
-r1(config-if)#ip address 10.0.0.2 255.255.255.252
+r1(config)#int gig0/0/15
+r1(config-if)#ip address 10.0.0.2 255.255.255.0
 r1(config-if)#no shut
 
 r1(config-if)#router ospf 10
-r1(config-router)#network 10.0.0.0 0.0.0.3 area 0
+r1(config-router)#network 10.0.0.0 0.0.0.255 area 0
 r1(config-router)#end
 
 
