@@ -1,0 +1,102 @@
+Configuracion switch capa 3 (MLS)
+
+Switch>enable
+Switch#config t
+Switch(config)#hostname MLS
+
+
+Configuracion VTP
+
+MLS(config)#vtp version 2
+MLS(config)#vtp mode server
+MLS(config)#vtp domain techsolution.local
+MLS(config)#vtp password ******
+
+
+Creacion de las vlans
+
+MLS(config)#vlan 10
+MLS(config-vlan)#name Administracion
+MLS(config-vlan)#vlan 20
+MLS(config-vlan)#name Ventas
+MLS(config-vlan)#vlan 30
+MLS(config-vlan)#name Servicios
+end
+write memory
+
+
+Configuracion puertos modo access
+
+MLS(config)#int fa0/1
+MLS(config-if)#switchport mode access
+MLS(config-if)#switchport access vlan 10
+MLS(config-if)#no shut
+
+MLS(config-if)#int fa0/2 
+MLS(config-if)#switchport mode access
+MLS(config-if)#switchport access vlan 20
+MLS(config-if)#no shut
+
+Configuracion puerto trunk con SW1
+
+MLS(config-if)#int fa0/24
+MLS(config-if)#switchport trunk encapsulation dot1Q 
+MLS(config-if)#switchport mode trunk
+MLS(config-if)#switchport trunk allowed vlan 10,20,30
+MLS(config-if)#no shut
+
+
+===========================================================
+Emrutamiento inter-vlan
+===========================================================
+
+Configuracion interfaces vlans
+
+MLS(config)#int vlan 10
+MLS(config-if)#ip address 192.168.10.1 255.255.255.0 
+MLS(config-if)#no shut
+
+MLS(config-if)#int vlan 20
+MLS(config-if)#ip address 192.168.20.1 255.255.255.0
+MLS(config-if)#no shut
+
+MLS(config-if)#int vlan 30
+MLS(config-if)#ip address 192.168.30.1 255.255.255.0
+MLS(config-if)#no shut
+
+MLS(config)#ip routing
+MLS(config)#end
+MLS#write memory
+
+
+========================================================
+COnfiguracion OSPF 
+=====================================================
+
+MLS(config)#int gig0/1
+MLS(config-if)#no switchport
+MLS(config-if)#ip address 10.0.0.1 255.255.255.252
+MLS(config-if)#description conexion con r1
+MLS(config-if)#no shut
+
+MLS(config)#router ospf 10
+MLS(config-router)#passive-interface default
+MLS(config-router)#no passive-interface gig0/1
+MLS(config-router)#network 192.168.10.0 0.0.0.255 area 0 
+MLS(config-router)#network 192.168.20.0 0.0.0.255 area 0
+MLS(config-router)#network 192.168.30.0 0.0.0.255 area 0
+MLS(config-router)#network 10.0.0.0 0.0.0.3 area 0
+MLS(config-router)#end
+
+
+
+========================================================
+COnfiguracion DHCP RELAY
+========================================================
+
+MLS(config)#int vlan 10
+MLS(config-if)#ip helper-address 192.168.30.20
+
+MLS(config)#int vlan 20
+MLS(config-if)#ip helper-address 192.168.30.20
+
