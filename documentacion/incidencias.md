@@ -23,7 +23,7 @@ Hemos encontrado la causa, un error en la configuracion
 Podemos corroborar esta informacion utilizando el comando de git
 * git diff HEAD~1 HEAD
 
-====================================================
+
 diff --git a/configuraciones/R1.txt b/configuraciones/R1.txt
 --- a/configuraciones/R1.txt
 +++ b/configuraciones/R1.txt
@@ -41,16 +41,16 @@ diff --git a/configuraciones/R1.txt b/configuraciones/R1.txt
 -r1(config-router)#network 10.0.0.0 0.0.0.3 area 0 #correcta
 +r1(config-router)#network 10.0.0.0 0.0.0.255 area 0 #incorrecta
  r1(config-router)#end
- ======================================================
 
 
 
 
 
 
-=========================================================
-Fase 7 
-==========================================================
+
+
+# Fase 7 
+
 ## GIT Merge
 Integra los cambios de una rama conservando el historial original de ambas ramas, cuando hacemos el merge, se crea un nuevo commit donde juntas ambas ramas y su informacion
 
